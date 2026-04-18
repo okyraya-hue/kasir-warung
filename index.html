@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kasir Warung</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h2 {
+      text-align: center;
+    }
+    .menu button {
+      width: 100%;
+      padding: 15px;
+      margin: 5px 0;
+      font-size: 16px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 8px;
+    }
+    .menu button:hover {
+      background: #45a049;
+    }
+    .box {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+    #total {
+      font-size: 20px;
+      color: red;
+    }
+    .btn-bayar {
+      width: 100%;
+      padding: 15px;
+      background: orange;
+      border: none;
+      font-size: 18px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>💻 Kasir Warung</h2>
+
+<div class="menu">
+  <button onclick="tambah('Indomie Goreng',5000)">🍜 Indomie Goreng</button>
+  <button onclick="tambah('Indomie Rebus',5000)">🍜 Indomie Rebus</button>
+  <button onclick="tambah('Kopi Hitam',3000)">☕ Kopi Hitam</button>
+</div>
+
+<div class="box">
+  <h3>🧾 Keranjang</h3>
+  <ul id="list"></ul>
+  <h3>Total: Rp <span id="total">0</span></h3>
+  <button class="btn-bayar" onclick="bayar()">💰 Bayar</button>
+  <button onclick="reset()">Reset</button>
+</div>
+
+<script>
+let keranjang = {};
+let total = 0;
+
+// 🔥 GANTI LINK EXEC KAMU
+const URL = "https://script.google.com/macros/s/AKfycbz5ddGKTamsWuRnYDDnGbqu1lXUbu-emvL8wm_QsgqwsCntVrChH8x4lYg47eiSeQfQ/exec";
+
+function tambah(nama,harga){
+  if(!keranjang[nama]){
+    keranjang[nama] = {qty:0, harga:harga};
+  }
+  keranjang[nama].qty++;
+  total += harga;
+  tampil();
+}
+
+function tampil(){
+  let html = "";
+  for(let item in keranjang){
+    html += `<li>${item} x ${keranjang[item].qty}</li>`;
+  }
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("total").innerText = total;
+}
+
+function bayar(){
+  if(total == 0){
+    alert("Belum ada transaksi");
+    return;
+  }
+
+  for(let item in keranjang){
+    window.open(
+      URL +
+      "?menu=" + encodeURIComponent(item) +
+      "&qty=" + keranjang[item].qty +
+      "&total=" + (keranjang[item].qty * keranjang[item].harga)
+    );
+  }
+
+  alert("Transaksi berhasil ✔");
+
+  reset();
+}
+
+function reset(){
+  keranjang = {};
+  total = 0;
+  tampil();
+}
+</script>
+
+</body>
+</html>
+<footer style="
+  text-align:center;
+  margin-top:40px;
+  padding:10px;
+  background:#222;
+  color:#fff;
+  border-radius:10px;
+">
+ Website UMKM Project contoh © 2026 Oktavian.alyandra S.kom
+</footer>
